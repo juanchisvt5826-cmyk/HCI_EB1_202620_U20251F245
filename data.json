@@ -1,0 +1,67 @@
+{
+  "vistas": {
+    "mapa": {
+      "usuario": "Hola, Noemi",
+      "corredor": {
+        "nombre": "Javier",
+        "apellido": "Aguirre",
+        "numeroCarro": "206"
+      },
+      "rutasAlternas": [
+        { "id": "A", "nombre": "Ruta A", "tiempo": "12m", "activa": true },
+        { "id": "B", "nombre": "Ruta B", "tiempo": "15m", "activa": false },
+        { "id": "C", "nombre": "Ruta C", "tiempo": "18m", "activa": false }
+      ],
+      "mapaPrincipal": {
+        "titulo": "Recorrido en tiempo real",
+        "estado": "GPS Activo"
+      }
+    },
+    "alertas": {
+      "usuario": "Hola, Karol",
+      "traficos": [
+        {
+          "ruta": "Av. Javier Prado - Tramo Oeste",
+          "nivel": "heavy",
+          "etiqueta": "Congestión alta"
+        },
+        {
+          "ruta": "Vía Expresa - Estación Central",
+          "nivel": "moderate",
+          "etiqueta": "Tráfico moderado"
+        }
+      ],
+      "incidentes": [
+        {
+          "estacion": "Estación Canaval y Moreyra",
+          "tiempo": "Hace 3 min",
+          "descripcion": "Escaleras mecánicas descompuestas en el acceso norte. Usar rampa alterna.",
+          "critico": true
+        },
+        {
+          "estacion": "Corredor Rojo - Paradero La Molina",
+          "tiempo": "Hace 8 min",
+          "descripcion": "Desvío temporal por obras de mantenimiento en carril exclusivo.",
+          "critico": false
+        },
+        {
+          "estacion": "Estación Angamos",
+          "tiempo": "Hace 14 min",
+          "descripcion": "Alta afluencia de pasajeros en hora punta; frecuencia reforzada cada 4 min.",
+          "critico": false
+        },
+        {
+          "estacion": "Av. Arequipa - Cdra. 18",
+          "tiempo": "Hace 19 min",
+          "descripcion": "Semáforo intermitente en cruce peatonal. Unidades circulan a velocidad reducida.",
+          "critico": true
+        }
+      ],
+      "modalEmergencia": {
+        "titulo": "Aviso Importante",
+        "mensaje": "Escaleras mecánicas descompuestas en la siguiente estación.",
+        "boton": "Entendido"
+      }
+    }
+  }
+}
