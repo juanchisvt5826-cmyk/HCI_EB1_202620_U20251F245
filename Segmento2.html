@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOVI - Tráficos y Alertas HCI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       VARIABLES DE COLOR (REGLA 60-30-10)
+       ========================================= */
+    :root {
+      --color-60-white: #FFFFFF;          /* 60% Blanco puro */
+      --color-30-gray: #ECEFF1;           /* 30% Plomo pastel */
+      --color-30-gray-dark: #CFD8DC;      /* Plomo pastel borde */
+      --color-10-celeste: #B3E5FC;        /* 10% Celeste pastel */
+      --color-10-celeste-active: #81D4FA; /* Celeste activo */
+      
+      --text-primary: #263238;
+      --text-secondary: #546E7A;
+      --accent-blue: #1E88E5;
+      --accent-alert: #FF5252;
+      --accent-warning: #FB8C00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #DFE6E9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* =========================================
+       CONTENEDOR DE CELULAR (7 FRACCIONES)
+       ========================================= */
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      background-color: var(--color-60-white);
+      border-radius: 42px;
+      box-shadow: 0 25px 50px -12px rgba(38, 50, 56, 0.25);
+      border: 8px solid #263238;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      position: relative;
+    }
+
+    /* =========================================
+       1/7 PARTE SUPERIOR: LOGO MOVI + HOLA KAROL
+       ========================================= */
+    .section-1 {
+      grid-row: 1 / 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px 0 20px;
+      background-color: var(--color-60-white);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--text-primary);
+    }
+
+    .gps-o {
+      width: 26px;
+      height: 26px;
+      margin: 0 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-2px);
+    }
+
+    .user-greeting-group {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .greeting-pill {
+      background-color: var(--color-30-gray);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 22px 7px 14px;
+      border-radius: 14px 0 0 14px;
+      margin-right: -12px;
+      border: 1px solid var(--color-30-gray-dark);
+      border-right: none;
+    }
+
+    .user-avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--color-10-celeste);
+      border: 2px solid var(--color-60-white);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       2/7 PARTE: TRÁFICOS
+       ========================================= */
+    .section-2-traffic {
+      grid-row: 2 / 3;
+      padding: 4px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .traffic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .traffic-rect {
+      background-color: var(--color-30-gray);
+      border: 1px solid var(--color-30-gray-dark);
+      border-radius: 12px;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .traffic-route-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .traffic-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .traffic-dot.heavy { background-color: var(--accent-alert); }
+    .traffic-dot.moderate { background-color: var(--accent-warning); }
+
+    .traffic-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background-color: var(--color-60-white);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       3/7 HASTA 6/7 PARTE: ALERTAS DE INCIDENTES
+       ========================================= */
+    .section-3-to-6-alerts {
+      grid-row: 3 / 7;
+      padding: 8px 20px 14px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .alerts-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .incident-rect {
+      flex: 1;
+      background-color: var(--color-30-gray);
+      border: 1px solid var(--color-30-gray-dark);
+      border-left: 4px solid var(--accent-warning);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s ease;
+    }
+
+    .incident-rect.critical {
+      border-left-color: var(--accent-alert);
+    }
+
+    .incident-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--color-60-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent-warning);
+    }
+
+    .incident-rect.critical .incident-icon-box {
+      color: var(--accent-alert);
+    }
+
+    .incident-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .incident-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .incident-station {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .incident-time {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--color-60-white);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .incident-desc {
+      font-size: 11.5px;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* =========================================
+       7/7 PARTE INFERIOR: BARRA CELESTE PASTEL (10%)
+       Todos abajo excepto el botón central de alerta
+       ========================================= */
+    .section-7-navbar {
+      grid-row: 7 / 8;
+      background-color: var(--color-10-celeste);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 -4px 16px rgba(129, 212, 250, 0.35);
+      z-index: 5;
+    }
+
+    /* Los 4 botones laterales se mantienen alineados abajo */
+    .nav-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--color-60-white);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(38, 50, 56, 0.12);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 14px;
+      transform: translateY(4px); /* Posición baja uniforme */
+    }
+
+    .nav-circle:not(.center-alert):hover {
+      transform: translateY(1px);
+      border-color: var(--color-10-celeste-active);
+    }
+
+    /* 3° Círculo (Centro): Único sobresaliente y más grande */
+    .nav-circle.center-alert {
+      width: 64px;
+      height: 64px;
+      background-color: var(--accent-alert);
+      color: var(--color-60-white);
+      border: 4px solid var(--color-60-white);
+      box-shadow: 0 8px 20px rgba(255, 82, 82, 0.45);
+      transform: translateY(-16px); /* Sobresale claramente de la barra */
+    }
+
+    .nav-circle.center-alert:hover {
+      transform: translateY(-20px) scale(1.05);
+    }
+
+    .nav-circle.currency-sol {
+      font-size: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-circle.ai-btn {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E1F5FE 100%);
+      border: 2px solid var(--color-10-celeste-active);
+      color: #0277BD;
+      font-size: 15px;
+    }
+
+    /* =========================================
+       OVERLAY OSCURO Y MODAL DE ALERTA (3/7 A 5/7)
+       ========================================= */
+    .alert-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(38, 50, 56, 0.58);
+      backdrop-filter: blur(2.5px);
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      padding: 0 22px;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .alert-overlay.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .alert-modal-card {
+      grid-row: 3 / 6;
+      background-color: var(--color-60-white);
+      border-radius: 28px;
+      border: 3px solid var(--accent-alert);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      transform: scale(0.92);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .alert-overlay.is-visible .alert-modal-card {
+      transform: scale(1);
+    }
+
+    .modal-alert-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #FFEBEE;
+      color: var(--accent-alert);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFCDD2;
+    }
+
+    .modal-alert-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-alert);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .modal-alert-message {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      padding: 0 6px;
+    }
+
+    .modal-close-btn {
+      margin-top: 4px;
+      background-color: var(--color-10-celeste);
+      color: var(--text-primary);
+      border: 1.5px solid var(--color-10-celeste-active);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 26px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--color-10-celeste-active);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="phone-frame">
+
+    <!-- =====================================
+         1/7: LOGO MOVI (GPS EN LA O) + HOLA, KAROL
+         ===================================== -->
+    <header class="section-1">
+      <div class="brand-logo" aria-label="MOVI">
+        <span>M</span>
+        <span class="gps-o">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#81D4FA" stroke="#263238" stroke-width="2.2"/>
+            <circle cx="12" cy="9" r="3" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>VI</span>
+      </div>
+
+      <div class="user-greeting-group">
+        <div class="greeting-pill">Hola, Karol</div>
+        <div class="user-avatar-circle" title="Perfil de Karol">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================
+         2/7: TRÁFICOS (RUTAS CON TRÁFICO)
+         ===================================== -->
+    <section class="section-2-traffic">
+      <h2 class="section-title">Tráficos</h2>
+      <div class="traffic-list">
+        <div class="traffic-rect">
+          <div class="traffic-route-name">
+            <span class="traffic-dot heavy"></span>
+            <span>Av. Javier Prado - Tramo Oeste</span>
+          </div>
+          <span class="traffic-tag">Congestión alta</span>
+        </div>
+
+        <div class="traffic-rect">
+          <div class="traffic-route-name">
+            <span class="traffic-dot moderate"></span>
+            <span>Vía Expresa - Estación Central</span>
+          </div>
+          <span class="traffic-tag">Tráfico moderado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         3/7 HASTA 6/7: ALERTAS DE INCIDENTES
+         ===================================== -->
+    <section class="section-3-to-6-alerts">
+      <h2 class="section-title">Alertas</h2>
+      
+      <div class="alerts-stack">
+        <article class="incident-rect critical">
+          <div class="incident-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="incident-content">
+            <div class="incident-header">
+              <span class="incident-station">Estación Canaval y Moreyra</span>
+              <span class="incident-time">Hace 3 min</span>
+            </div>
+            <p class="incident-desc">Escaleras mecánicas descompuestas en el acceso norte. Usar rampa alterna.</p>
+          </div>
+        </article>
+
+        <article class="incident-rect">
+          <div class="incident-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="incident-content">
+            <div class="incident-header">
+              <span class="incident-station">Corredor Rojo - Paradero La Molina</span>
+              <span class="incident-time">Hace 8 min</span>
+            </div>
+            <p class="incident-desc">Desvío temporal por obras de mantenimiento en carril exclusivo.</p>
+          </div>
+        </article>
+
+        <article class="incident-rect">
+          <div class="incident-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="incident-content">
+            <div class="incident-header">
+              <span class="incident-station">Estación Angamos</span>
+              <span class="incident-time">Hace 14 min</span>
+            </div>
+            <p class="incident-desc">Alta afluencia de pasajeros en hora punta; frecuencia reforzada cada 4 min.</p>
+          </div>
+        </article>
+
+        <article class="incident-rect critical">
+          <div class="incident-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="incident-content">
+            <div class="incident-header">
+              <span class="incident-station">Av. Arequipa - Cdra. 18</span>
+              <span class="incident-time">Hace 19 min</span>
+            </div>
+            <p class="incident-desc">Semáforo intermitente en cruce peatonal. Unidades circulan a velocidad reducida.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================
+         7/7: BARRA INFERIOR CELESTE PASTEL (5 CÍRCULOS)
+         Todos abajo menos el del centro
+         ===================================== -->
+    <nav class="section-7-navbar" aria-label="Navegación principal">
+      
+      <!-- 1° Círculo: Mapa (abajo) -->
+      <button class="nav-circle" title="Mapa Principal">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+      </button>
+
+      <!-- 2° Círculo: Reloj (abajo) -->
+      <button class="nav-circle" title="Horarios y Frecuencia">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </button>
+
+      <!-- 3° Círculo (Centro): Botón de Alerta sobresaliente -->
+      <button id="btnTriggerAlert" class="nav-circle center-alert" title="Ver Alerta Crítica">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+
+      <!-- 4° Círculo: Símbolo del Sol Peruano "S/." (abajo) -->
+      <button class="nav-circle currency-sol" title="Tarifas y Saldo (Soles)">
+        S/.
+      </button>
+
+      <!-- 5° Círculo: Asistente IA (abajo) -->
+      <button class="nav-circle ai-btn" title="Asistente Inteligente MOVI">
+        IA
+      </button>
+
+    </nav>
+
+    <!-- =====================================
+         OVERLAY OSCURO + MENSAJE DE ALERTA (3/7 A 5/7)
+         ===================================== -->
+    <div id="alertOverlay" class="alert-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="alert-modal-card">
+        <div class="modal-alert-badge">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <h3 id="modalTitle" class="modal-alert-title">Aviso Importante</h3>
+        <p class="modal-alert-message">
+          "Escaleras mecánicas descompuestas en la siguiente estación."
+        </p>
+        <button id="btnCloseAlert" class="modal-close-btn">Entendido</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const btnTriggerAlert = document.getElementById('btnTriggerAlert');
+    const btnCloseAlert = document.getElementById('btnCloseAlert');
+    const alertOverlay = document.getElementById('alertOverlay');
+
+    btnTriggerAlert.addEventListener('click', () => {
+      alertOverlay.classList.add('is-visible');
+    });
+
+    btnCloseAlert.addEventListener('click', () => {
+      alertOverlay.classList.remove('is-visible');
+    });
+
+    alertOverlay.addEventListener('click', (e) => {
+      if (e.target === alertOverlay) {
+        alertOverlay.classList.remove('is-visible');
+      }
+    });
+  </script>
+
+</body>
+</html>
