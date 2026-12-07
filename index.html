@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOVI - Interfaz Móvil HCI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       VARIABLES DE COLOR (REGLA 60-30-10)
+       ========================================= */
+    :root {
+      --color-60-white: #FFFFFF;         /* 60% Blanco puro */
+      --color-60-offwhite: #FAFAFA;      /* Blanco sutil para contraste de tarjetas */
+      --color-30-gray: #ECEFF1;          /* 30% Plomo pastel */
+      --color-30-gray-dark: #CFD8DC;     /* Plomo pastel borde/acento */
+      --color-10-celeste: #B3E5FC;       /* 10% Celeste pastel */
+      --color-10-celeste-active: #81D4FA;/* Celeste activo */
+      
+      --text-primary: #263238;           /* Gris oscuro para alto contraste (WCAG AA) */
+      --text-secondary: #546E7A;
+      --accent-blue: #1E88E5;            /* Punto azul de usuario */
+      --accent-red: #E53935;             /* Pin rojo de destino */
+      --accent-alert: #FF5252;           /* Botón central de alerta */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #DFE6E9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* =========================================
+       CONTENEDOR DE CELULAR (7 FRACCIONES)
+       ========================================= */
+    .phone-frame {
+      width: 390px;
+      height: 844px; /* Proporción iPhone 14/15 */
+      background-color: var(--color-60-white);
+      border-radius: 42px;
+      box-shadow: 0 25px 50px -12px rgba(38, 50, 56, 0.25);
+      border: 8px solid #263238;
+      overflow: hidden;
+      display: grid;
+      /* División exacta en 7 partes verticales */
+      grid-template-rows: repeat(7, 1fr);
+      position: relative;
+    }
+
+    /* =========================================
+       1/7 PARTE SUPERIOR: LOGO MOVI + PERFIL
+       ========================================= */
+    .section-1 {
+      grid-row: 1 / 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px 0 20px;
+      background-color: var(--color-60-white);
+    }
+
+    /* Logo MOVI con Pin GPS en la O */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--text-primary);
+    }
+
+    .gps-o {
+      width: 26px;
+      height: 26px;
+      margin: 0 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-2px);
+    }
+
+    /* Saludo conectado al círculo de usuario */
+    .user-greeting-group {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .greeting-pill {
+      background-color: var(--color-30-gray);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 22px 7px 14px;
+      border-radius: 14px 0 0 14px;
+      margin-right: -12px; /* Conecta visualmente con el círculo */
+      border: 1px solid var(--color-30-gray-dark);
+      border-right: none;
+    }
+
+    .user-avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--color-10-celeste);
+      border: 2px solid var(--color-60-white);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       2/7 PARTE: CORREDORES DISPONIBLES
+       ========================================= */
+    .section-2 {
+      grid-row: 2 / 3;
+      padding: 4px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .driver-card-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .driver-photo-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--color-30-gray);
+      border: 2px solid var(--color-10-celeste);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+
+    .driver-info-box {
+      flex: 1;
+      background-color: var(--color-30-gray);
+      border-radius: 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--color-30-gray-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .driver-info-box p {
+      font-size: 12px;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .driver-info-box span {
+      font-weight: 700;
+      color: #37474F;
+    }
+
+    /* =========================================
+       3/7 PARTE: CONSULTA RUTAS ALTERNAS
+       ========================================= */
+    .section-3 {
+      grid-row: 3 / 4;
+      padding: 4px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mini-maps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      height: 72px;
+    }
+
+    .mini-map-card {
+      background-color: var(--color-30-gray);
+      border-radius: 14px;
+      border: 1.5px solid var(--color-30-gray-dark);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 6px;
+    }
+
+    .mini-map-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-10-celeste-active);
+    }
+
+    /* Patrón vectorial simulando calles de mini mapa */
+    .mini-map-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.7) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255,255,255,0.7) 2px, transparent 2px);
+      background-size: 16px 16px;
+    }
+
+    .mini-route-line {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mini-map-label {
+      position: relative;
+      z-index: 2;
+      background-color: rgba(255, 255, 255, 0.9);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* =========================================
+       4/7, 5/7 Y 6/7 PARTE: MAPA PRINCIPAL GRANDE
+       (Ocupe el espacio central hacia 5/7 y 6/7)
+       ========================================= */
+    .section-map-main {
+      grid-row: 4 / 7; /* Abarca la transición 4/7 y de lleno 5/7 y 6/7 */
+      padding: 8px 20px 14px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-header-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .live-badge {
+      background-color: var(--color-30-gray);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .big-map-container {
+      flex: 1;
+      background-color: #E8EEF1;
+      border-radius: 24px;
+      border: 2px solid var(--color-30-gray-dark);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    /* Diseño cartográfico limpio estilo app de movilidad */
+    .map-streets {
+      position: absolute;
+      inset: 0;
+      background-color: #F4F6F8;
+      background-image: 
+        linear-gradient(30deg, #FFFFFF 8px, transparent 8px),
+        linear-gradient(-60deg, #FFFFFF 6px, transparent 6px),
+        linear-gradient(to right, #E2E8EC 1px, transparent 1px),
+        linear-gradient(to bottom, #E2E8EC 1px, transparent 1px);
+      background-size: 90px 90px, 110px 110px, 30px 30px, 30px 30px;
+    }
+
+    /* Áreas verdes sutiles (parques) */
+    .map-park {
+      position: absolute;
+      background-color: #E0F2F1;
+      border-radius: 18px;
+      opacity: 0.75;
+    }
+
+    /* Ruta trazada entre el usuario y destino */
+    .route-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Ubicación del usuario: Punto Azul Visible con pulso */
+    .user-location-dot {
+      position: absolute;
+      bottom: 24%;
+      left: 24%;
+      width: 18px;
+      height: 18px;
+      background-color: var(--accent-blue);
+      border: 3px solid var(--color-60-white);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(30, 136, 229, 0.6);
+      z-index: 4;
+      transform: translate(-50%, 50%);
+    }
+
+    .user-location-dot::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background-color: rgba(30, 136, 229, 0.25);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Destino: Logo GPS Rojo Grande */
+    .destination-pin-red {
+      position: absolute;
+      top: 20%;
+      right: 22%;
+      z-index: 4;
+      transform: translate(50%, -50%);
+      filter: drop-shadow(0 6px 8px rgba(229, 57, 53, 0.35));
+      animation: bouncePin 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bouncePin {
+      0%, 100% { transform: translate(50%, -50%); }
+      50% { transform: translate(50%, -58%); }
+    }
+
+    /* =========================================
+       7/7 PARTE INFERIOR: BARRA CELESTE PASTEL (10%)
+       ========================================= */
+    .section-7-navbar {
+      grid-row: 7 / 8;
+      background-color: var(--color-10-celeste);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 -4px 16px rgba(129, 212, 250, 0.35);
+    }
+
+    /* Estilo base de los 5 círculos */
+    .nav-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--color-60-white);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(38, 50, 56, 0.12);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    /* 1° Círculo: Mapa sobresalido (estado activo / clickeado) */
+    .nav-circle.active-elevated {
+      transform: translateY(-22px); /* Sobresale de la barra */
+      background-color: var(--color-60-white);
+      border: 3px solid var(--color-10-celeste-active);
+      box-shadow: 0 10px 18px rgba(38, 50, 56, 0.18);
+      color: var(--accent-blue);
+    }
+
+    /* 2° Círculo: Reloj (en posición baja normal) */
+    .nav-circle.normal-low {
+      transform: translateY(4px);
+    }
+
+    /* 3° Círculo (Centro): Alerta más grande */
+    .nav-circle.center-alert {
+      width: 62px;
+      height: 62px;
+      background-color: var(--accent-alert);
+      color: var(--color-60-white);
+      border: 4px solid var(--color-60-white);
+      box-shadow: 0 6px 16px rgba(255, 82, 82, 0.4);
+      transform: translateY(-6px);
+    }
+
+    .nav-circle.center-alert:hover {
+      transform: translateY(-9px) scale(1.05);
+    }
+
+    /* 4° Círculo: Símbolo del Sol Peruano "S/." */
+    .nav-circle.currency-sol {
+      font-size: 15px;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+    }
+
+    /* 5° Círculo: Texto "IA" */
+    .nav-circle.ai-btn {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E1F5FE 100%);
+      border: 2px solid var(--color-10-celeste-active);
+      color: #0277BD;
+      font-size: 15px;
+    }
+
+    .nav-circle:not(.active-elevated):not(.center-alert):hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="phone-frame">
+
+    <!-- =====================================
+         1/7: LOGO MOVI (GPS EN LA O) + HOLA NOEMI
+         ===================================== -->
+    <header class="section-1">
+      <div class="brand-logo" aria-label="MOVI">
+        <span>M</span>
+        <!-- Reemplazo de la letra O por icono GPS de llegada -->
+        <span class="gps-o">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#81D4FA" stroke="#263238" stroke-width="2.2"/>
+            <circle cx="12" cy="9" r="3" fill="#FFFFFF" stroke="#263238" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>VI</span>
+      </div>
+
+      <div class="user-greeting-group">
+        <div class="greeting-pill">Hola, Noemi</div>
+        <div class="user-avatar-circle" title="Perfil de Noemi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================
+         2/7: CORREDORES DISPONIBLES
+         ===================================== -->
+    <section class="section-2">
+      <h2 class="section-title">Corredores disponibles</h2>
+      <div class="driver-card-wrapper">
+        <!-- Foto del conductor en círculo a la izquierda -->
+        <div class="driver-photo-circle" title="Foto de Javier Aguirre">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#546E7A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4" fill="#CFD8DC"/>
+            <path d="M5 20c0-3.87 3.13-7 7-7s7 3.13 7 7" fill="#CFD8DC"/>
+          </svg>
+        </div>
+
+        <!-- Rectángulo con esquinas redondeadas -->
+        <div class="driver-info-box">
+          <p><span>Nombre:</span> Javier</p>
+          <p><span>Apellido:</span> Aguirre</p>
+          <p><span>N° de carro:</span> 206</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         3/7: CONSULTA RUTAS ALTERNAS (3 MINI MAPAS)
+         ===================================== -->
+    <section class="section-3">
+      <h2 class="section-title">Consulta RUTAS alternas</h2>
+      <div class="mini-maps-grid">
+        <!-- Mini Mapa 1 -->
+        <div class="mini-map-card">
+          <div class="mini-map-bg"></div>
+          <svg class="mini-route-line" viewBox="0 0 100 70" fill="none">
+            <path d="M15 55 Q 45 45, 50 30 T 85 15" stroke="#1E88E5" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="85" cy="15" r="4" fill="#E53935"/>
+          </svg>
+          <span class="mini-map-label">Ruta A · 12m</span>
+        </div>
+
+        <!-- Mini Mapa 2 -->
+        <div class="mini-map-card">
+          <div class="mini-map-bg"></div>
+          <svg class="mini-route-line" viewBox="0 0 100 70" fill="none">
+            <path d="M15 55 L 35 20 L 85 15" stroke="#546E7A" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <circle cx="85" cy="15" r="4" fill="#E53935"/>
+          </svg>
+          <span class="mini-map-label">Ruta B · 15m</span>
+        </div>
+
+        <!-- Mini Mapa 3 -->
+        <div class="mini-map-card">
+          <div class="mini-map-bg"></div>
+          <svg class="mini-route-line" viewBox="0 0 100 70" fill="none">
+            <path d="M15 55 C 50 65, 75 45, 85 15" stroke="#546E7A" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <circle cx="85" cy="15" r="4" fill="#E53935"/>
+          </svg>
+          <span class="mini-map-label">Ruta C · 18m</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         4/7, 5/7 Y 6/7: MAPA PRINCIPAL GRANDE
+         ===================================== -->
+    <section class="section-map-main">
+      <div class="map-header-tag">
+        <span>Recorrido en tiempo real</span>
+        <span class="live-badge">● GPS Activo</span>
+      </div>
+
+      <div class="big-map-container">
+        <div class="map-streets"></div>
+        <div class="map-park" style="width: 90px; height: 70px; top: 15%; left: 12%;"></div>
+        <div class="map-park" style="width: 110px; height: 80px; bottom: 14%; right: 10%;"></div>
+
+        <!-- Línea de ruta conectora -->
+        <svg class="route-svg" viewBox="0 0 340 320" fill="none" preserveAspectRatio="none">
+          <path d="M 82 243 L 145 243 L 145 140 L 265 140 L 265 64" 
+                stroke="#1E88E5" 
+                stroke-width="6" 
+                stroke-linecap="round" 
+                stroke-linejoin="round"
+                opacity="0.85"/>
+        </svg>
+
+        <!-- Ubicación del usuario: Punto Azul Visible -->
+        <div class="user-location-dot" title="Tu ubicación actual"></div>
+
+        <!-- Destino: Logo GPS Rojo Grande -->
+        <div class="destination-pin-red" title="Destino de llegada">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#E53935" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="12" cy="9" r="3.2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         7/7: BARRA INFERIOR CELESTE PASTEL (5 CÍRCULOS)
+         ===================================== -->
+    <nav class="section-7-navbar" aria-label="Navegación principal">
+      
+      <!-- 1° Círculo: Mapa sobresalido (Activo) -->
+      <button class="nav-circle active-elevated" title="Mapa Principal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+      </button>
+
+      <!-- 2° Círculo: Reloj (en posición baja) -->
+      <button class="nav-circle normal-low" title="Horarios y Frecuencia">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </button>
+
+      <!-- 3° Círculo (Centro): Alerta más grande -->
+      <button class="nav-circle center-alert" title="Botón de Alerta / Emergencia">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+
+      <!-- 4° Círculo: Símbolo del Sol Peruano "S/." -->
+      <button class="nav-circle currency-sol" title="Tarifas y Saldo (Soles)">
+        S/.
+      </button>
+
+      <!-- 5° Círculo: Asistente IA -->
+      <button class="nav-circle ai-btn" title="Asistente Inteligente MOVI">
+        IA
+      </button>
+
+    </nav>
+
+  </main>
+
+</body>
+</html>
